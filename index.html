@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شکار ستاره</title>
+<style>
+body{background:#101630;color:white;text-align:center;font:18px Tahoma}
+main{margin:auto;max-width:480px}
+section{position:relative;height:55vh;background:radial-gradient(#35437f,#181d42);border-radius:24px}
+button{border:none;border-radius:30px;background:#ffda67;padding:12px 24px;font:inherit;cursor:pointer}
+#star{position:absolute;width:56px;height:56px;padding:0;font-size:36px;color:#ffda67;background:none;text-shadow:0 0 18px gold}
+</style>
+<main>
+<h1>شکار ستاره</h1>
+<p>در ۲۰ ثانیه هر چند تا ستاره که می‌تونی بگیر!</p>
+<p id="status"></p>
+<section><button id="star" hidden aria-label="گرفتن ستاره">★</button></section>
+<p><button id="start">شروع</button></p>
+</main>
+<script>
+const star = document.querySelector('#star')
+const start = document.querySelector('#start')
+const statusLine = document.querySelector('#status')
+let points, end
+function move() {
+  star.style.left = Math.random() * (star.parentElement.clientWidth - 56) + 'px'
+  star.style.top = Math.random() * (star.parentElement.clientHeight - 56) + 'px'
+}
+function update() {
+  const seconds = Math.max(0, Math.ceil((end - performance.now()) / 1000))
+  statusLine.textContent = 'امتیاز ' + points + ' · ' + seconds + ' ثانیه'
+  return seconds
+}
+start.onclick = () => {
+  points = 0
+  end = performance.now() + 20000
+  start.hidden = true
+  star.hidden = false
+  move()
+  update()
+  const timer = setInterval(() => {
+    if (update()) return
+    clearInterval(timer)
+    star.hidden = true
+    start.textContent = 'دوباره بازی کن'
+    start.hidden = false
+  }, 100)
+}
+star.onclick = () => {
+  if (performance.now() >= end) return
+  points++
+  update()
+  move()
+}
+</script>
+</html>
